@@ -57,7 +57,9 @@ public class FormHoaDon : Form
             DropDownStyle = ComboBoxStyle.DropDownList,
             Font = new Font("Segoe UI", 9.5f),
         };
-        cboLocTrangThai.Items.AddRange(new object[] { "Tất cả hóa đơn", "Chưa thanh toán", "Đã thanh toán" });
+        cboLocTrangThai.Items.AddRange(
+            new object[] { "Tất cả hóa đơn", "Chưa thanh toán", "Đã thanh toán" }
+        );
         cboLocTrangThai.SelectedIndex = 0;
         cboLocTrangThai.SelectedIndexChanged += (s, e) => LoadData();
         this.Controls.Add(cboLocTrangThai);
@@ -65,9 +67,9 @@ public class FormHoaDon : Form
         // --- 3. NÚT THU TIỀN ---
         var btnThanhToan = new Button
         {
-            Text = "💵 Thu Tiền (Đã Thanh Toán)",
-            Location = new Point(330, 54),
-            Size = new Size(220, 34),
+            Text = "💵 Thu Tiền",
+            Location = new Point(300, 54),
+            Size = new Size(170, 34),
             BackColor = Color.FromArgb(40, 167, 69),
             ForeColor = Color.White,
             FlatStyle = FlatStyle.Flat,
@@ -78,10 +80,26 @@ public class FormHoaDon : Form
         btnThanhToan.Click += (s, e) => ActionThanhToan();
         this.Controls.Add(btnThanhToan);
 
+        // --- NÚT XUẤT EXCEL ---
+        var btnXuatExcel = new Button
+        {
+            Text = "📊 Xuất File Excel",
+            Location = new Point(480, 54),
+            Size = new Size(170, 34),
+            BackColor = Color.FromArgb(30, 126, 52), // Màu xanh đặc trưng Excel
+            ForeColor = Color.White,
+            FlatStyle = FlatStyle.Flat,
+            Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
+            Cursor = Cursors.Hand,
+        };
+        btnXuatExcel.FlatAppearance.BorderSize = 0;
+        btnXuatExcel.Click += (s, e) => ActionXuatExcel();
+        this.Controls.Add(btnXuatExcel);
+
         // --- 4. THỐNG KÊ TỔNG QUAN ---
         lblSoLuong = new Label
         {
-            Location = new Point(570, 62),
+            Location = new Point(670, 62),
             AutoSize = true,
             Font = new Font("Segoe UI", 10, FontStyle.Bold),
             ForeColor = Color.DarkSlateGray,
@@ -90,7 +108,7 @@ public class FormHoaDon : Form
 
         lblTongTien = new Label
         {
-            Location = new Point(800, 62),
+            Location = new Point(860, 62),
             AutoSize = true,
             Font = new Font("Segoe UI", 10, FontStyle.Bold),
             ForeColor = Color.FromArgb(220, 53, 69),
@@ -131,19 +149,30 @@ public class FormHoaDon : Form
             dgvHoaDon.DataSource = ds;
 
             // Ẩn các cột khóa ngoại / kỹ thuật không cần hiển thị cho kế toán
-            if (dgvHoaDon.Columns["Id"] != null) dgvHoaDon.Columns["Id"].Visible = false;
-            if (dgvHoaDon.Columns["KhachHangId"] != null) dgvHoaDon.Columns["KhachHangId"].Visible = false;
-            if (dgvHoaDon.Columns["ChiSoDongHoId"] != null) dgvHoaDon.Columns["ChiSoDongHoId"].Visible = false;
-            if (dgvHoaDon.Columns["DaThanhToan"] != null) dgvHoaDon.Columns["DaThanhToan"].Visible = false;
+            if (dgvHoaDon.Columns["Id"] != null)
+                dgvHoaDon.Columns["Id"].Visible = false;
+            if (dgvHoaDon.Columns["KhachHangId"] != null)
+                dgvHoaDon.Columns["KhachHangId"].Visible = false;
+            if (dgvHoaDon.Columns["ChiSoDongHoId"] != null)
+                dgvHoaDon.Columns["ChiSoDongHoId"].Visible = false;
+            if (dgvHoaDon.Columns["DaThanhToan"] != null)
+                dgvHoaDon.Columns["DaThanhToan"].Visible = false;
 
             // Đặt tên tiếng Việt và định dạng số/ngày tháng cho từng cột
-            if (dgvHoaDon.Columns["MaHoaDon"] != null) dgvHoaDon.Columns["MaHoaDon"].HeaderText = "Mã HĐ";
-            if (dgvHoaDon.Columns["MaKhachHang"] != null) dgvHoaDon.Columns["MaKhachHang"].HeaderText = "Mã KH";
-            if (dgvHoaDon.Columns["TenKhachHang"] != null) dgvHoaDon.Columns["TenKhachHang"].HeaderText = "Họ và Tên";
-            if (dgvHoaDon.Columns["SoDienThoai"] != null) dgvHoaDon.Columns["SoDienThoai"].HeaderText = "SĐT";
-            if (dgvHoaDon.Columns["Thang"] != null) dgvHoaDon.Columns["Thang"].HeaderText = "Tháng";
-            if (dgvHoaDon.Columns["Nam"] != null) dgvHoaDon.Columns["Nam"].HeaderText = "Năm";
-            if (dgvHoaDon.Columns["SoM3TieuThu"] != null) dgvHoaDon.Columns["SoM3TieuThu"].HeaderText = "Tiêu thụ (m³)";
+            if (dgvHoaDon.Columns["MaHoaDon"] != null)
+                dgvHoaDon.Columns["MaHoaDon"].HeaderText = "Mã HĐ";
+            if (dgvHoaDon.Columns["MaKhachHang"] != null)
+                dgvHoaDon.Columns["MaKhachHang"].HeaderText = "Mã KH";
+            if (dgvHoaDon.Columns["TenKhachHang"] != null)
+                dgvHoaDon.Columns["TenKhachHang"].HeaderText = "Họ và Tên";
+            if (dgvHoaDon.Columns["SoDienThoai"] != null)
+                dgvHoaDon.Columns["SoDienThoai"].HeaderText = "SĐT";
+            if (dgvHoaDon.Columns["Thang"] != null)
+                dgvHoaDon.Columns["Thang"].HeaderText = "Tháng";
+            if (dgvHoaDon.Columns["Nam"] != null)
+                dgvHoaDon.Columns["Nam"].HeaderText = "Năm";
+            if (dgvHoaDon.Columns["SoM3TieuThu"] != null)
+                dgvHoaDon.Columns["SoM3TieuThu"].HeaderText = "Tiêu thụ (m³)";
 
             if (dgvHoaDon.Columns["DonGia"] != null)
             {
@@ -155,7 +184,8 @@ public class FormHoaDon : Form
                 dgvHoaDon.Columns["ThanhTien"].HeaderText = "Thành Tiền (VNĐ)";
                 dgvHoaDon.Columns["ThanhTien"].DefaultCellStyle.Format = "N0";
             }
-            if (dgvHoaDon.Columns["TrangThaiText"] != null) dgvHoaDon.Columns["TrangThaiText"].HeaderText = "Trạng Thái";
+            if (dgvHoaDon.Columns["TrangThaiText"] != null)
+                dgvHoaDon.Columns["TrangThaiText"].HeaderText = "Trạng Thái";
 
             if (dgvHoaDon.Columns["NgayLap"] != null)
             {
@@ -170,7 +200,8 @@ public class FormHoaDon : Form
 
             // Tính tổng tiền các hóa đơn đang hiển thị
             decimal tongTien = 0;
-            foreach (var h in ds) tongTien += h.ThanhTien;
+            foreach (var h in ds)
+                tongTien += h.ThanhTien;
 
             lblSoLuong.Text = $"📊 Số lượng: {ds.Count} hóa đơn";
             lblTongTien.Text = $"💰 Tổng tiền: {tongTien:N0} VNĐ";
@@ -223,7 +254,10 @@ public class FormHoaDon : Form
             {
                 if (DatabaseHelper.ThanhToanHoaDon(hd.Id))
                 {
-                    MessageBox.Show("Đã thu tiền và cập nhật trạng thái hóa đơn thành công! 🎉", "Thành công");
+                    MessageBox.Show(
+                        "Đã thu tiền và cập nhật trạng thái hóa đơn thành công! 🎉",
+                        "Thành công"
+                    );
                     LoadData(); // Nạp lại bảng để thấy trạng thái "Đã thanh toán"
                 }
             }
@@ -234,5 +268,25 @@ public class FormHoaDon : Form
         }
     }
 
+    private void ActionXuatExcel()
+    {
+        //lấy danh sách hóa đơn từ bảng lưới
+        var ds = (List<HoaDon>)dgvHoaDon.DataSource;
+        // nếu bảng không có dữ liệu thì không xuất
+        if (ds == null || ds.Count == 0)
+        {
+            MessageBox.Show("không có hóa đơn nào để xuất");
+            return;
+        }
+        // mở hộp thoại cho người dùng chọn nơi lưu file
+        SaveFileDialog sfd = new SaveFileDialog();
+        sfd.Filter = "Excel Files (*.xlsx)|*.xlsx";
+        sfd.FileName = "DanhSachHoaDon.xlsx";
+        // nếu bấm nút lưu thì sẽ gọi hàm xuất
+        if (sfd.ShowDialog() == DialogResult.OK)
+        {
+            ExcelHelper.XuatDanhSachHoaDon(ds, sfd.FileName);
+            MessageBox.Show("Xuất file Excel thành công! 🎉");
+        }
+    }
 }
-
